@@ -22,6 +22,7 @@
   },
   "devDependencies": {
     "dtslint": "github:Microsoft/dtslint#production",
+    "node-fetch": "^3.3.2",
     "types-publisher": "Microsoft/types-publisher#production"
   }
 }
