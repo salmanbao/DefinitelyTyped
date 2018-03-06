@@ -17,22 +17,22 @@ suite.add('RegExp#test', function() {
   console.log(String(event.target));
 })
 .on('complete', function() {
-  console.log('Fastest is ' + this.filter('fastest').pluck('name'));
+  console.log('Fastest is ' + this.filter('fastest').map('name'));
 })
 // run async
 .run({ 'async': true });
 
-var fn: Function;
-var onStart: Function;
-var onCycle: Function;
-var onAbort: Function;
-var onError: Function;
-var onReset: Function;
-var onComplete: Function;
-var setup: Function;
-var teardown: Function;
+var fn: () => void;
+var onStart: () => void;
+var onCycle: () => void;
+var onAbort: () => void;
+var onError: () => void;
+var onReset: () => void;
+var onComplete: () => void;
+var setup: () => void;
+var teardown: () => void;
 var benches: Benchmark[];
-var listener: Function;
+var listener: () => void;
 var count: number;
 
 // basic usage (the `new` operator is optional)
@@ -100,19 +100,19 @@ var bench = new Benchmark('foo', function() {
   'My name is '.concat(this.name); // My name is foo
 });
 
-// get odd numbers
+// $ExpectType number[]
 Benchmark.filter([1, 2, 3, 4, 5], function(n) {
-  return n % 2;
-}); // -> [1, 3, 5];
+  return n % 2 !== 0;
+});
 
 // get fastest benchmarks
-Benchmark.filter(benches, 'fastest');
+Benchmark.filter(benches, 'fastest'); // $ExpectType Benchmark[]
 
 // get slowest benchmarks
-Benchmark.filter(benches, 'slowest');
+Benchmark.filter(benches, 'slowest'); // $ExpectType Benchmark[]
 
 // get benchmarks that completed without erroring
-Benchmark.filter(benches, 'successful');
+Benchmark.filter(benches, 'successful'); // $ExpectType Benchmark[]
 
 // invoke `reset` on all benchmarks
 Benchmark.invoke(benches, 'reset');
@@ -171,50 +171,53 @@ var bench = new Benchmark({
      }())'
 });
 
+// $ExpectType Benchmark
 var bizarro = bench.clone({
   'name': 'doppelganger'
 });
 
 // unregister a listener for an event type
-bench.off('cycle', listener);
+bench.off('cycle', listener); // $ExpectType Benchmark
 
 // unregister a listener for multiple event types
-bench.off('start cycle', listener);
+bench.off('start cycle', listener); // $ExpectType Benchmark
 
 // unregister all listeners for an event type
-bench.off('cycle');
+bench.off('cycle'); // $ExpectType Benchmark
 
 // unregister all listeners for multiple event types
-bench.off('start cycle complete');
+bench.off('start cycle complete'); // $ExpectType Benchmark
 
 // unregister all listeners for all event types
-bench.off();
+bench.off(); // $ExpectType Benchmark
 
 // register a listener for an event type
-bench.on('cycle', listener);
+bench.on('cycle', listener); // $ExpectType Benchmark
 
 // register a listener for multiple event types
-bench.on('start cycle', listener);
+bench.on('start cycle', listener); // $ExpectType Benchmark
 
 // basic usage
-bench.run();
+bench.run(); // $ExpectType Benchmark
 
 // or with options
-bench.run({ 'async': true });
+bench.run({ 'async': true }); // $ExpectType Benchmark
 
 // basic usage
-suite.add(fn);
+suite.add(fn); // $ExpectType Suite
 
 // or using a name first
-suite.add('foo', fn);
+suite.add('foo', fn); // $ExpectType Suite
 
 // or with options
+// $ExpectType Suite
 suite.add('foo', fn, {
   'onCycle': onCycle,
   'onComplete': onComplete
 });
 
 // or name and options
+// $ExpectType Suite
 suite.add('foo', {
   'fn': fn,
   'onCycle': onCycle,
@@ -222,6 +225,7 @@ suite.add('foo', {
 });
 
 // or options only
+// $ExpectType Suite
 suite.add({
   'name': 'foo',
   'fn': fn,
@@ -230,28 +234,28 @@ suite.add({
 });
 
 // unregister a listener for an event type
-suite.off('cycle', listener) as Benchmark.Suite;
+suite.off('cycle', listener); // $ExpectType Suite
 
 // unregister a listener for multiple event types
-suite.off('start cycle', listener) as Benchmark.Suite;
+suite.off('start cycle', listener); // $ExpectType Suite
 
 // unregister all listeners for an event type
-suite.off('cycle') as Benchmark.Suite;
+suite.off('cycle'); // $ExpectType Suite
 
 // unregister all listeners for multiple event types
-suite.off('start cycle complete') as Benchmark.Suite;
+suite.off('start cycle complete'); // $ExpectType Suite
 
 // unregister all listeners for all event types
-suite.off() as Benchmark.Suite;
+suite.off(); // $ExpectType Suite
 
 // register a listener for an event type
-suite.on('cycle', listener) as Benchmark.Suite;
+suite.on('cycle', listener); // $ExpectType Suite
 
 // register a listener for multiple event types
-suite.on('start cycle', listener) as Benchmark.Suite;
+suite.on('start cycle', listener); // $ExpectType Suite
 
 // basic usage
-suite.run();
+suite.run(); // $ExpectType Suite
 
 // or with options
 suite.run({ 'async': true, 'queued': true });
