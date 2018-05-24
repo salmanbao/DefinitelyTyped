@@ -45,7 +45,7 @@ npm-debug.log
 # Visual Studio Code
 .settings/launch.json
 .vs
-.vscode
 
 # yarn
 yarn.lock
+config.bat
